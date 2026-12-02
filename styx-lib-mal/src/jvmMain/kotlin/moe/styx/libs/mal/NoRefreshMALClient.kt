@@ -8,9 +8,7 @@ import moe.styx.libs.mal.ext.fetching.fetchCurrentUser
 import moe.styx.libs.mal.returnables.RefreshResult
 
 class NoRefreshMALClient(malData: MyAnimeListData) : AbstractMALApiClient(malData) {
-    override suspend fun refreshToken(): RefreshResult {
-        return RefreshResult(-1, null)
-    }
+    override suspend fun refreshToken(): RefreshResult = RefreshResult(-1, null)
 
     companion object {
         fun refreshTokenForUser(user: User): MyAnimeListData? = refreshTokenAndFetchUser(user.malData!!.refreshToken)

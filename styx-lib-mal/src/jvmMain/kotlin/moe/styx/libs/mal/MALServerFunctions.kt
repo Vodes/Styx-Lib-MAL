@@ -14,12 +14,15 @@ import kotlin.time.DurationUnit
 import kotlin.time.toDuration
 
 object MALServerFunctions {
-    
+
     suspend fun refreshToken(refreshToken: String, clientID: String, clientSecret: String): MALApiResponse<MyAnimeListData?> {
-        val response = httpClient.submitForm("https://myanimelist.net/v1/oauth2/token", formParameters = parameters {
-            append("grant_type", "refresh_token")
-            append("refresh_token", refreshToken)
-        }) {
+        val response = httpClient.submitForm(
+            "https://myanimelist.net/v1/oauth2/token",
+            formParameters = parameters {
+                append("grant_type", "refresh_token")
+                append("refresh_token", refreshToken)
+            }
+        ) {
             contentType(ContentType.Application.FormUrlEncoded)
             accept(ContentType.Application.Json)
             basicAuth(clientID, clientSecret)

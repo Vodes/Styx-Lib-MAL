@@ -18,12 +18,15 @@ suspend fun AbstractMALApiClient.saveMediaListEntry(
     isRewatching: Boolean = false
 ): MALApiResponse<MALListStatus?> {
     val response = doRequestWithRetry { auth ->
-        httpClient.submitForm("https://api.myanimelist.net/v2/anime/$id/my_list_status", formParameters = parameters {
-            append("status", status)
-            append("num_watched_episodes", episodes.toString())
-            score?.let { append("score", it.toString()) }
-            append("is_rewatching", isRewatching.toString())
-        }) {
+        httpClient.submitForm(
+            "https://api.myanimelist.net/v2/anime/$id/my_list_status",
+            formParameters = parameters {
+                append("status", status)
+                append("num_watched_episodes", episodes.toString())
+                score?.let { append("score", it.toString()) }
+                append("is_rewatching", isRewatching.toString())
+            }
+        ) {
             bearerAuth(auth.accessToken)
             contentType(ContentType.Application.FormUrlEncoded)
             accept(ContentType.Application.Json)

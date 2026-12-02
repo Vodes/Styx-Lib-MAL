@@ -48,19 +48,15 @@ abstract class AbstractMALApiClient(var malData: MyAnimeListData, val maxAttempt
         return response
     }
 
-    internal fun urlWithParameters(url: String, params: ParametersBuilder.() -> Unit): String {
-        return URLBuilder(url).apply {
-            parameters.apply(params)
-        }.buildString()
-    }
+    internal fun urlWithParameters(url: String, params: ParametersBuilder.() -> Unit): String = URLBuilder(url).apply {
+        parameters.apply(params)
+    }.buildString()
 
-    internal fun extractMediaNodesFromJson(obj: JsonObject): List<MALMedia> {
-        return runCatching {
-            val dataObj = obj["data"]!!.jsonArray
-            val nodes = dataObj.map { it.jsonObject }
-            nodes.map { json.decodeFromJsonElement<MALMedia>(it["node"]!!.jsonObject) }
-        }.onFailure {
-            Log.e(this::class.simpleName, it) { "Failed to extract media nodes from this json:\n$obj" }
-        }.getOrNull() ?: emptyList()
-    }
+    internal fun extractMediaNodesFromJson(obj: JsonObject): List<MALMedia> = runCatching {
+        val dataObj = obj["data"]!!.jsonArray
+        val nodes = dataObj.map { it.jsonObject }
+        nodes.map { json.decodeFromJsonElement<MALMedia>(it["node"]!!.jsonObject) }
+    }.onFailure {
+        Log.e(this::class.simpleName, it) { "Failed to extract media nodes from this json:\n$obj" }
+    }.getOrNull() ?: emptyList()
 }

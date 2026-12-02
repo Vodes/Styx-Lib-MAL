@@ -12,11 +12,9 @@ import moe.styx.libs.mal.returnables.MALApiResponse
 import moe.styx.libs.mal.types.*
 
 object JikanApiClient {
-    internal fun urlWithParameters(url: String, params: ParametersBuilder.() -> Unit): String {
-        return URLBuilder(url).apply {
-            parameters.apply(params)
-        }.buildString()
-    }
+    internal fun urlWithParameters(url: String, params: ParametersBuilder.() -> Unit): String = URLBuilder(url).apply {
+        parameters.apply(params)
+    }.buildString()
 
     internal fun jsonObjToMALMedia(obj: JsonObject): MALMedia? {
         return runCatching {
@@ -76,7 +74,10 @@ object JikanApiClient {
     }
 
     suspend fun searchMedia(
-        query: String, limit: Int = 25, page: Int = 1, idsIn: List<Int> = emptyList(),
+        query: String,
+        limit: Int = 25,
+        page: Int = 1,
+        idsIn: List<Int> = emptyList(),
         filterOutUnnecessary: Boolean = false,
     ): MALApiResponse<List<MALMedia>> {
         val url = urlWithParameters("https://api.jikan.moe/v4/anime") {

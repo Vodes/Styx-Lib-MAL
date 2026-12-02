@@ -7,7 +7,6 @@ import moe.styx.libs.mal.returnables.RefreshResult
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-
 class TestRefresh() {
 
     private val client by lazy {
